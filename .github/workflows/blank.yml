@@ -35,14 +35,16 @@ jobs:
           echo Add other actions to build,
           echo test, and deploy your project.
 
-tests:
-  runs-on: ubuntu-latest
-  steps:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
     - uses: actions/checkout@v4
     - name: Run a one-line script
       run: echo Hello, world! this is a test
 
-deploy:
+jobs:
+  deploy:
     needs: tests
     runs-on: ubuntu-latest
     environment: production
